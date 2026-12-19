@@ -1,0 +1,1411 @@
+ROMA – Rent Owner Management App
+Product Requirements Document (PRD)
+
+
+
+
+16
+
+
+
+
+
+
+
+
+
+Visual design inspiration for the dashboardProject detail	Specification
+Project name	ROMA – Rent Owner Management App
+Application type	Private rent tracking web application
+Property type	Double-storey residential house
+Primary user	Property owner
+User accounts	Single owner only
+Architecture	MERN + TypeScript
+Database	MongoDB Atlas
+Deployment	Cloud
+Currency	PKR (Pakistani Rupees)
+Payment method	Manual payment recording
+Design	Modern, premium, responsive dashboard
+Version	PRD v1.0
+This PRD follows your uploaded Full-Stack Project Blueprint & Prompt Sheet – MERN + TypeScript, including its modular architecture, documentation, testing and development workflow standards. The rental management features below are adapted to your requirements. instructions.md(2).md
+
+1. Project overview
+ROMA will be a private, advanced rent management application designed for a house owner who rents out different portions of a double-storey house.
+
+The application will allow the owner to:
+- Manage ground-floor and first-floor rental units.
+- Track tenants and their monthly rent.
+- Identify paid, unpaid, partially paid and overdue rent.
+- Receive automatic rent reminders.
+- Configure automatic rent increases.
+- Generate monthly and yearly rent reports.
+- Maintain historical payment records.
+- Approve or reject login requests from new devices.
+- Access the application from mobile, tablet and desktop.
+- Maintain reliable financial records and backups.
+The application should replace manual notebooks, spreadsheets and paper-based rent tracking.
+2. Project objectives
+- Make monthly rent collection simple.
+- Eliminate confusion about unpaid rent.
+- Automatically calculate outstanding balances.
+- Maintain accurate payment history.
+- Reduce forgotten rent collection dates.
+- Protect private tenant and financial information.
+- Provide a beautiful, professional and easy-to-use interface.
+3. User roles and access
+The application will be a single-owner application, not a multi-user property management platform.
+Role	Permissions
+Owner/Admin	Full application access
+Pending device	Login approval waiting screen only
+Approved device	Full owner access after authentication
+Rejected device	No access
+Tenant	No application access
+There will be no tenant registration, employee accounts or public access to rent information.
+3.1 Owner registration
+- Owner can register the primary account.
+- Only one owner account can exist.
+- Public registration must close after initial setup.
+- Initial setup must require owner verification.
+- Owner can update account information.
+- Owner can recover account access through a protected recovery process.
+3.2 Device approval panel
+
+
+
+
+11
+
+
+
+
+
+
+
+
+
+A separate device management panel will allow the owner to control which devices can access the application.
+Login workflow
+New device login
+
+
+Owner authentication
+
+
+Pending device approval
+
+
+Owner reviews request
+
+
+Approved
+Dashboard access
+
+
+Rejected
+Access denied
+
+
+
+
+
+Device management features
+- View pending login requests.
+- Approve or reject requests.
+- View approved devices.
+- View device name and browser.
+- View request date and time.
+- View last active time.
+- Revoke device access.
+- Log out other devices.
+- Receive new login request notifications.
+- Maintain login activity history.
+- Automatically expire unanswered requests.
+Important requirement: A new device must never access rental information before approval.
+
+The initial owner device must be established during verified setup. Subsequent approvals require an already approved device or the protected account recovery process.
+4. Dashboard
+
+
+
+
+14
+
+
+
+
+
+
+
+
+
+The dashboard will be the main screen of the application.
+4.1 Dashboard statistics
+The owner should immediately understand the current month's rent situation.
+Illustrative dashboard — sample dataRent overview
+Current month
+
+Expected rentRs. 80,000
+
+
+Collected rentRs. 60,000
+
+
+Outstanding rentRs. 20,000
+
+
+Collection rate75%
+
+
+
+Monthly rent collection
+Collected
+Expected
+
+
+Rs. 0Rs. 25KRs. 50KRs. 75KRs. 100KJanFebMarAprMayJun
+
+
+
+
+
+
+
+
+
+
+
+
+
+Tenant payment status
+Ground floor
+Tenant A
+Rs. 40,000
+Paid
+
+
+First floor
+Tenant B
+Rs. 40,000
+Partial
+
+
+
+Dashboard widgets
+- Total monthly expected rent.
+- Total collected rent.
+- Total outstanding rent.
+- Previous month outstanding balance.
+- Total active tenants.
+- Occupied and vacant units.
+- Overdue payments.
+- Upcoming rent due dates.
+- Upcoming rent increases.
+- Monthly collection percentage.
+- Yearly rental income.
+- Recent payment activity.
+- Quick payment recording button.
+4.2 Quick actions
+- Add payment.
+- Add tenant.
+- Add rental unit.
+- Adjust monthly rent.
+- Generate report.
+- View unpaid tenants.
+- View login requests.
+5. Property and rental unit management
+The system will support one house with multiple rental units.
+
+
+
+
+10
+
+
+
+
+
+
+
+
+
+5.1 Default rental units
+- Ground floor.
+- First floor.
+The owner can rename, add or archive units.
+5.2 Rental unit information
+Field	Description
+Unit name	Ground floor / First floor
+Unit number	Unique identifier
+Monthly rent	Current agreed rent
+Occupancy status	Occupied or vacant
+Current tenant	Assigned tenant
+Rent due date	Monthly payment day
+Security deposit	Refundable deposit amount
+Lease start date	Rental agreement start
+Lease end date	Optional
+Rent increase policy	Enabled or disabled
+Notes	Additional information
+5.3 Unit management features
+- Add rental unit.
+- Edit unit information.
+- Assign tenant.
+- Remove tenant from unit.
+- Mark unit as vacant.
+- View unit payment history.
+- View unit income.
+- Archive unused units.
+- Maintain previous tenant history.
+A unit must not have two active tenant assignments at the same time unless explicitly designed as a shared unit in a future version.
+6. Tenant management
+
+
+
+
+6
+
+
+
+
+
+
+
+
+
+The owner will be able to maintain complete tenant records.
+6.1 Tenant information
+Field	Required
+Tenant full name	Yes
+Phone number	Yes
+Rental unit	Yes
+Monthly rent	Yes
+Move-in date	Yes
+Rent due date	Yes
+Security deposit	Optional
+CNIC number	Optional
+Emergency contact	Optional
+Lease expiry date	Optional
+Additional notes	Optional
+Tenant status	Yes
+Sensitive information such as CNIC should only be collected if necessary.
+6.2 Tenant profile
+Each tenant will have a dedicated profile containing:
+- Personal information.
+- Assigned rental unit.
+- Current monthly rent.
+- Rent due date.
+- Total rent paid.
+- Total outstanding balance.
+- Payment history.
+- Rent increase history.
+- Security deposit record.
+- Lease information.
+- Owner's private notes.
+6.3 Tenant lifecycle
+1
+
+Add tenant
+
+2
+
+Assign rental unit
+
+3
+
+Activate tenancy
+
+4
+
+Record monthly payments
+
+5
+
+Renew lease or move out
+
+6
+
+Archive tenant history
+
+
+Old tenant records must remain available for historical reporting after they move out.
+7. Monthly rent management
+This is the core feature of ROMA.
+7.1 Monthly rent generation
+The application will automatically create a monthly rent obligation for each active tenancy.
+
+For example:
+Tenant	Unit	Monthly rent
+Tenant A	Ground floor	Rs. 40,000
+Tenant B	First floor	Rs. 40,000
+Total		Rs. 80,000
+The owner can manually adjust monthly rent where necessary.
+7.2 Manual rent recording
+The owner can record a payment using the following information:
+- Tenant.
+- Rental unit.
+- Rental month.
+- Payment amount.
+- Payment date.
+- Payment method.
+- Transaction reference, optional.
+- Additional notes.
+Payment methods
+- Cash.
+- Bank transfer.
+- Easypaisa.
+- JazzCash.
+- Cheque.
+- Other.
+No online payment gateway is required.
+7.3 Payment statuses
+Paid
+Full rent received
+
+Partial
+Part of rent received
+
+Overdue
+Due date passed
+
+Pending
+Not yet paid
+
+Advance
+Future rent payment
+
+
+7.4 Monthly rent register
+June 2026
+Sample
+
+Tenant	Rent	Status
+Tenant A	40,000	Paid
+Tenant B	40,000	Overdue
+Total expectedRs. 80,000
+
+Total receivedRs. 40,000
+
+OutstandingRs. 40,000
+
+
+7.5 Partial payments
+The system must support multiple payments against the same monthly rent.
+
+Example:
+Description	Amount
+Monthly rent	Rs. 40,000
+First payment	Rs. 15,000
+Second payment	Rs. 10,000
+Total received	Rs. 25,000
+Remaining balance	Rs. 15,000
+The payment status will update automatically.
+7.6 Advance payments
+- Accept rent for future months.
+- Allocate advance payments to selected months.
+- Display unused credit.
+- Prevent duplicate allocation.
+- Allow the owner to correct allocations with a recorded history.
+7.7 Payment corrections
+The owner can:
+- Correct an incorrectly entered payment.
+- Reverse a payment with a reason.
+- Record a refund.
+- Add an adjustment.
+- View the original and corrected values.
+Financial records should not silently disappear when edited.
+8. Automatic rent increase system
+
+
+
+
+11
+
+
+
+
+
+
+
+
+
+The owner can configure automatic rent increases from the settings panel.
+8.1 Rent increase settings
+Setting	Options
+Automatic increase	ON / OFF
+Increase type	Fixed amount / Percentage
+Frequency	Monthly / Quarterly / 6 months / Yearly / Custom
+Increase amount	Owner-defined
+Effective date	Owner-selected
+Applicable units	Selected units or all
+Approval mode	Automatic / Owner confirmation
+Reminder	Enabled / Disabled
+8.2 Example
+Current monthly rent: Rs. 40,000.
+
+Annual increase: 10%.
+Illustrative rent increase scheduleRs. 0Rs. 15KRs. 30KRs. 45KRs. 60KYear 1Year 2Year 3Year 4
+
+
+
+
+
+
+
+
+
+
+
+
+
+Example assumes a 10% compounded annual increase.
+8.3 Rent increase rules
+- Each tenancy can have its own increase policy.
+- Owner can enable or disable increases.
+- Preview the new rent before applying.
+- Notify the owner before an increase takes effect.
+- Preserve previous rent amounts.
+- Never retroactively change historical rent records.
+- Prevent the same increase from being applied twice.
+- Allow manual overrides.
+- Disabling the policy stops future increases.
+The owner remains responsible for ensuring increases comply with the rental agreement and applicable law.
+9. Notification and reminder system
+The application will include a notification center.
+
+
+
+
+13
+
+
+
+
+
+
+
+
+
+9.1 Notification types
+- Monthly rent entry reminder.
+- Upcoming rent due date.
+- Rent overdue notification.
+- Partial payment reminder.
+- Rent increase approaching.
+- Lease expiry reminder.
+- New device login request.
+- Device approval status.
+- Monthly report ready.
+- Backup failure notification.
+9.2 Reminder settings
+Setting	Default
+Rent reminder	Enabled
+Before due date	3 days
+On due date	Enabled
+Overdue reminder	Enabled
+Overdue frequency	Every 3 days
+Rent increase reminder	7 days before
+Lease expiry reminder	30 days before
+Monthly summary	Enabled
+All nonessential reminders can be customized or disabled.
+9.3 Notification channels
+- In-app notifications.
+- Browser push notifications, with permission.
+- Email notifications, optional.
+Notifications must respect Pakistan Standard Time (Asia/Karachi).
+9.4 Notification center features
+- Unread notification counter.
+- Mark as read.
+- Mark all as read.
+- Notification history.
+- Filter by notification type.
+- Open related tenant or payment record.
+10. Reports and document downloads
+
+
+
+
+12
+
+
+
+
+
+
+
+
+
+The owner must be able to download rent records for personal and financial recordkeeping.
+10.1 Report types
+- Monthly rent report.
+- Yearly rent report.
+- Individual tenant report.
+- Individual rental unit report.
+- Outstanding rent report.
+- Payment history report.
+- Rent increase history.
+- Security deposit report.
+- Custom date-range report.
+- Annual income summary.
+10.2 Export formats
+Format	Priority
+PDF	Essential
+CSV	Essential
+Excel (.xlsx)	Essential
+Printable report	Essential
+10.3 Monthly PDF report example
+Monthly Rent Report
+Property owner records
+
+Reporting period
+
+June 2026
+Tenant	Expected	Received	Balance
+Tenant A	40,000	40,000	0
+Tenant B	40,000	20,000	20,000
+Total	80,000	60,000	20,000
+Currency: PKR · Sample report
+
+10.4 Report features
+- Select month and year.
+- Select custom date range.
+- Filter by tenant or unit.
+- Include payment details.
+- Include outstanding balances.
+- Include owner-defined property name.
+- Include report generation date.
+- Professional print layout.
+- Download and print.
+Historical reports must reflect the original financial records, including documented corrections.
+11. Payment receipts
+An additional useful feature will be the ability to generate a receipt after recording a payment.
+Rent Payment Receipt
+Receipt #RNT-000124
+Amount receivedRs. 40,000
+Tenant
+
+Tenant A
+
+Unit
+
+Ground floor
+
+Rent month
+
+June 2026
+
+Payment method
+
+Bank transfer
+
+Balance
+
+Rs. 0
+
+Payment recorded
+
+
+Receipt features
+- Unique receipt number.
+- Tenant name.
+- Rental unit.
+- Payment amount.
+- Payment date.
+- Rent month.
+- Remaining balance.
+- Payment method.
+- Download PDF.
+- Print receipt.
+12. Security deposit management
+The owner can separately track tenant security deposits.
+
+Features:
+- Record deposit received.
+- Record deposit date.
+- Track refundable balance.
+- Record deductions with reasons.
+- Record deposit refunds.
+- Maintain deposit history.
+- Generate deposit statement.
+Security deposits must not be incorrectly counted as rental income.
+13. Lease management
+The application will maintain basic tenancy agreements.
+
+Features:
+- Lease start date.
+- Lease end date.
+- Lease duration.
+- Monthly rent.
+- Renewal date.
+- Lease status.
+- Expiry reminders.
+- Renewal history.
+- Move-out date.
+- Optional agreement document attachment.
+Lease statuses
+- Active.
+- Expiring soon.
+- Expired.
+- Renewed.
+- Ended.
+14. Expense tracking
+This is an additional recommended feature for understanding actual rental profitability.
+Expense categories
+- Maintenance.
+- Repairs.
+- Plumbing.
+- Electricity.
+- Water.
+- Property taxes.
+- Renovation.
+- Other expenses.
+The owner can record:
+- Expense amount.
+- Expense date.
+- Category.
+- Rental unit.
+- Description.
+- Optional receipt.
+Net rental income
+\[
+\text{Net income}=\text{Rental income}-\text{Property expenses}
+\]
+
+Example monthly profitabilityRental income
+
+Rs. 80,000
+
+Property expenses
+
+Rs. 8,000
+
+Net rental incomeRs. 72,000
+
+15. Search and filtering
+The application should provide a global search feature.
+
+Search by:
+- Tenant name.
+- Phone number.
+- Rental unit.
+- Receipt number.
+- Payment reference.
+Filters:
+- Month.
+- Year.
+- Tenant.
+- Unit.
+- Payment status.
+- Payment method.
+- Occupancy status.
+- Date range.
+16. Settings panel
+
+
+
+
+13
+
+
+
+
+
+
+
+
+
+The settings panel will contain the following sections.
+16.1 General settings
+- Application name.
+- Property name.
+- Owner name.
+- Property address.
+- Currency.
+- Time zone.
+- Date format.
+- Language.
+16.2 Rent settings
+- Default rent due date.
+- Grace period.
+- Automatic monthly rent generation.
+- Default rent increase policy.
+- Late payment tracking.
+- Advance payment preferences.
+16.3 Notification settings
+- Rent reminders.
+- Overdue reminders.
+- Lease reminders.
+- Rent increase reminders.
+- Login request alerts.
+- Email notifications.
+- Browser notifications.
+16.4 Appearance settings
+- Light mode.
+- Dark mode.
+- System theme.
+- Compact dashboard.
+- Comfortable dashboard.
+16.5 Account settings
+- Owner profile.
+- Change password.
+- Account recovery.
+- Session management.
+- Device management.
+16.6 Backup and data settings
+- Download complete data export.
+- View backup status.
+- Automatic backup schedule.
+- Backup history.
+- Protected data restoration.
+- Data retention preferences.
+17. Backup and data recovery
+Since the application stores important financial records, data recovery is essential.
+
+Requirements:
+- Automated database backups.
+- Daily backup schedule where supported by the selected hosting plan.
+- Manual data export.
+- Backup status monitoring.
+- Backup failure alerts.
+- Periodic restoration verification.
+- Recovery documentation.
+- Historical financial record preservation.
+PDF reports are useful for personal records but are not a replacement for a restorable database backup.
+18. UI/UX design specification
+
+
+
+
+15
+
+
+
+
+
+
+
+
+
+18.1 Design direction
+The interface should feel like a premium financial management application.
+Design characteristics
+- Clean and modern.
+- Professional typography.
+- Rounded cards.
+- Soft shadows.
+- Elegant sidebar.
+- Clear financial statistics.
+- Smooth transitions.
+- Accessible contrast.
+- Minimal visual clutter.
+- Mobile-first responsive layout.
+- Consistent icons.
+18.2 Color palette
+Primary
+#047857
+
+Secondary
+#0F172A
+
+Background
+#F8FAFC
+
+Success
+#16A34A
+
+Warning
+#D97706
+
+Danger
+#DC2626
+
+
+
+18.3 Typography
+- Primary font: Inter.
+- Alternative: Plus Jakarta Sans.
+- Clear headings.
+- Readable financial figures.
+- Consistent spacing.
+- Large touch targets.
+18.4 Desktop navigation
+ROMA
+Rent Management
+
+Dashboard
+
+Rental units
+
+Tenants
+
+Monthly rent
+
+Payments
+
+Rent increases
+
+Expenses
+
+Reports
+
+Notifications
+
+Device requests
+1
+
+Settings
+
+
+18.5 Mobile interface
+
+
+
+
+16
+
+
+
+
+
+
+- Responsive mobile dashboard.
+- Bottom navigation.
+- Quick payment entry.
+- Mobile-friendly tenant cards.
+- Collapsible navigation.
+- Easy report downloading.
+- Large action buttons.
+19. Technical architecture
+Following your uploaded blueprint, the application will use the MERN stack with TypeScript. instructions.md(2).md
+
+19.1 Technology stack
+Layer	Technology
+Frontend	React
+Build tool	Vite
+Language	TypeScript
+Backend	Node.js + Express
+Database	MongoDB Atlas
+ODM	Mongoose
+Validation	Zod
+Routing	React Router
+Server state	TanStack Query
+Forms	React Hook Form
+HTTP client	Axios
+Charts	Recharts
+UI styling	Tailwind CSS
+Icons	Lucide
+Authentication	Owner authentication and approved devices
+Scheduled jobs	Background scheduler
+PDF reports	Server-side PDF generation
+Excel reports	Excel export library
+Frontend hosting	Vercel
+Backend hosting	Render or Railway
+Monitoring	Structured logs and error monitoring
+API testing	Postman
+Dependency versions are intentionally not pinned in this PRD. The uploaded blueprint requires current stable releases to be verified before creating package manifests. instructions.md(2).md
+
+19.2 System architecture
+Owner's approved device
+Desktop · Mobile · Tablet
+React + TypeScript frontend
+Dashboard · Forms · Reports · Settings
+Express backend API
+Business rules · Authentication · Rent processingTenants
+
+
+Rental units
+
+
+Payments
+
+
+Rent increases
+
+
+Notifications
+
+
+Reports
+
+
+
+
+MongoDB Atlas
+Persistent financial and application records
+
+19.3 Architecture principles
+- Modular monorepo.
+- Separation of frontend and backend.
+- REST API.
+- Strict TypeScript.
+- Reusable components.
+- Centralized validation.
+- Centralized error handling.
+- Domain-specific business services.
+- Documented API endpoints.
+- Automated testing.
+- Cloud-ready deployment.
+20. Database design
+20.1 Database collections
+Collection	Purpose
+owners	Single owner account
+devices	Approved devices
+loginRequests	Pending device requests
+sessions	Owner sessions
+properties	House information
+rentalUnits	Ground and first-floor units
+tenants	Tenant profiles
+tenancies	Tenant-to-unit rental agreements
+rentInvoices	Monthly rent obligations
+payments	Recorded payments
+paymentAllocations	Payment distribution across months
+rentIncreasePolicies	Scheduled rent increases
+rentHistory	Historical rent amounts
+deposits	Security deposit records
+expenses	Property expenses
+notifications	Owner reminders
+auditLogs	Record change history
+settings	Application preferences
+20.2 Entity relationships
+Owner
+Single administrator
+Property
+Double-storey house
+Ground floor
+
+
+First floor
+
+
+
+Tenancies
+Tenant + Unit + Agreement
+Monthly rent invoices
+Expected rent and outstanding balance
+Payment records
+Receipts and payment allocations
+
+20.3 Financial data rules
+- Store monetary amounts in integer paisa, not floating-point values.
+- Each tenancy can have only one rent invoice per billing month.
+- Payments must have unique identifiers.
+- Preserve historical rent amounts.
+- Record payment corrections separately.
+- Prevent duplicate payment allocation.
+- Store timestamps consistently and display in Asia/Karachi.
+- Use explicit billing months rather than relying on timestamps alone.
+- Maintain transaction history.
+21. Business rules
+21.1 Rent calculation
+\[
+\text{Outstanding rent}=\text{Rent due}-\text{Allocated payments}
+\]
+
+21.2 Collection rate
+\[
+\text{Collection rate}=
+\frac{\text{Rent collected}}{\text{Expected rent}}\times100
+\]
+
+The calculation must use payments allocated to the selected billing period. If no rent is expected, show the collection rate as not applicable.
+21.3 Rent increase calculation
+\[
+\text{New rent}=\text{Current rent}\times(1+\text{Increase rate})
+\]
+
+21.4 Important rules
+- Only the owner can manage rental data.
+- Unapproved devices cannot access private records.
+- Rent increases must not change previous months.
+- Vacant units must not generate new rent obligations.
+- Ended tenancies must retain historical records.
+- Partial payments must reduce outstanding balances.
+- Overdue status must depend on the due date and unpaid balance.
+- Security deposits must remain separate from rental income.
+- Advance payments must not be counted twice.
+- Scheduled jobs must not generate duplicate invoices or increases.
+- Manual adjustments must include a reason.
+22. Privacy and access requirements
+The application will contain private tenant information and financial records.
+
+Required product behavior:
+- Single-owner access.
+- Mandatory authentication.
+- New-device approval.
+- Protected account recovery.
+- Owner-controlled device revocation.
+- Login activity history.
+- Private financial reports.
+- No public tenant directory.
+- No public financial records.
+- Session expiry.
+- Owner-controlled data export.
+- Minimal collection of sensitive tenant information.
+- No sensitive information in public logs.
+- Independent security review before production deployment.
+The device approval feature is an additional access control, not a replacement for owner authentication.
+23. API architecture
+All endpoints will follow the versioned REST API standard in the uploaded blueprint. instructions.md(2).md
+
+Module	Base endpoint
+Authentication	/api/v1/auth
+Device requests	/api/v1/device-requests
+Devices	/api/v1/devices
+Owner profile	/api/v1/owner
+Property	/api/v1/property
+Rental units	/api/v1/units
+Tenants	/api/v1/tenants
+Tenancies	/api/v1/tenancies
+Monthly rent	/api/v1/rent-invoices
+Payments	/api/v1/payments
+Rent increases	/api/v1/rent-increases
+Deposits	/api/v1/deposits
+Expenses	/api/v1/expenses
+Notifications	/api/v1/notifications
+Reports	/api/v1/reports
+Dashboard	/api/v1/dashboard
+Settings	/api/v1/settings
+Activity history	/api/v1/activity
+Standard API response
+{
+  "success": true,
+  "data": {}
+}
+
+
+Standard error response
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Please check the submitted information."
+  }
+}
+
+
+Every endpoint must have documented request fields, response formats, access requirements and business rules.
+24. Repository structure
+roma-rent-tracker/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   ├── devices/
+│   │   │   ├── property/
+│   │   │   ├── units/
+│   │   │   ├── tenants/
+│   │   │   ├── tenancies/
+│   │   │   ├── rent/
+│   │   │   ├── payments/
+│   │   │   ├── increases/
+│   │   │   ├── deposits/
+│   │   │   ├── expenses/
+│   │   │   ├── notifications/
+│   │   │   ├── reports/
+│   │   │   └── settings/
+│   │   ├── services/
+│   │   ├── jobs/
+│   │   ├── utils/
+│   │   ├── types/
+│   │   ├── app.ts
+│   │   └── server.ts
+│   ├── tests/
+│   ├── postman/
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── auth/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── features/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   ├── types/
+│   │   └── styles/
+│   └── .env.example
+│
+├── docs/
+│   ├── PRD.md
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── API.md
+│   └── ROADMAP.md
+│
+├── .github/
+│   └── workflows/
+├── .gitignore
+├── README.md
+└── package.json
+
+
+Each backend resource module will follow the blueprint's routes, controller, service, model and validation schema structure.
+25. Development roadmap
+Phase 1 — Project foundation
+- Initialize monorepo.
+- Configure TypeScript.
+- Set up frontend and backend.
+- Configure database connection.
+- Environment validation.
+- Shared error response structure.
+- Initial UI design system.
+- Health and readiness endpoints.
+- README and project documentation.
+Deliverable: Working application foundation.
+Phase 2 — Authentication and device approval
+- Single-owner registration.
+- Owner login.
+- Device request workflow.
+- Approval and rejection panel.
+- Approved device management.
+- Account recovery.
+- Session management.
+Deliverable: Private owner-only application access.
+Phase 3 — Property and tenant management
+- Property setup.
+- Ground-floor and first-floor units.
+- Tenant management.
+- Tenancy assignment.
+- Tenant profiles.
+- Occupancy tracking.
+- Historical tenant records.
+Deliverable: Complete rental unit and tenant management.
+Phase 4 — Rent and payment management
+- Monthly rent generation.
+- Manual rent entry.
+- Full payments.
+- Partial payments.
+- Advance payments.
+- Outstanding balances.
+- Payment corrections.
+- Payment history.
+Deliverable: Fully functional rent tracking.
+Phase 5 — Dashboard and analytics
+- Financial summary cards.
+- Monthly collection charts.
+- Yearly income charts.
+- Tenant payment status.
+- Occupancy overview.
+- Recent activity.
+- Responsive dashboard.
+Deliverable: Professional owner dashboard.
+Phase 6 — Automation
+- Rent reminders.
+- Overdue notifications.
+- Automatic rent increases.
+- Lease expiry reminders.
+- Monthly summaries.
+- Notification center.
+Deliverable: Automated rent management.
+Phase 7 — Reports and additional features
+- Monthly PDF reports.
+- Yearly PDF reports.
+- Excel and CSV exports.
+- Payment receipts.
+- Deposit management.
+- Expense tracking.
+- Profitability reports.
+Deliverable: Complete financial recordkeeping.
+Phase 8 — Testing and deployment
+- Automated tests.
+- Postman collection.
+- Financial calculation tests.
+- Device approval acceptance tests.
+- Mobile responsiveness testing.
+- Backup and recovery verification.
+- Production deployment.
+- Final documentation.
+Deliverable: Production-ready application after acceptance testing.
+26. Feature priority
+P0 — Essential
+
+- Owner authentication
+- Device approval panel
+- Rental units and tenants
+- Monthly rent tracking
+- Manual payment recording
+- Outstanding balances
+- Dashboard
+- Monthly and yearly reports
+- Data backups
+  P1 — Advanced
+- Automatic rent increases
+- Rent reminders
+- Partial and advance payments
+- Payment receipts
+- Lease tracking
+- Security deposits
+- Expense tracking
+- Dark mode
+  P2 — Future enhancements
+- Agreement document storage
+- Urdu language support
+- Installable PWA
+- Optional email summaries
+- Advanced income forecasting
+- Offline report viewing
+
+27. Testing requirements
+The application must pass the following tests before deployment.
+Test scenario	Expected result
+Second owner registration	Rejected
+New unapproved device	Access blocked
+Approved device	Owner can access after authentication
+Revoked device	Access removed
+Add tenant	Tenant saved
+Assign occupied unit	Conflict identified
+Record full payment	Status becomes paid
+Record partial payment	Remaining balance calculated
+Miss due date	Status becomes overdue
+Duplicate monthly invoice	Prevented
+Automatic rent increase	Applied once
+Disable rent increase	Future increases stopped
+Generate monthly PDF	Correct records exported
+Generate yearly report	Correct yearly totals
+Archive tenant	History preserved
+Restore backup	Records recovered correctly
+Mobile dashboard	Responsive and usable
+28. AI development workflow
+Since you are using DeepSeek through OpenCode as your AI coding assistant, development should be divided into small, controlled tasks.
+
+Your uploaded blueprint emphasizes dependency verification, strict TypeScript, reproducible installations, documentation, testing and reviewing AI-generated changes. instructions.md(2).md
+
+Rules for DeepSeek
+- Implement one phase at a time.
+- Do not generate the entire application in one prompt.
+- Follow the finalized PRD.
+- Maintain consistent folder structure.
+- Do not invent dependencies or package versions.
+- Verify dependency releases before installation.
+- Keep real environment secrets outside AI context.
+- Update documentation after each phase.
+- Run tests before declaring a task complete.
+- Do not modify unrelated modules.
+- Do not proceed to the next phase without approval.
+29. First DeepSeek implementation task
+Copy the following prompt into OpenCode when you are ready to start development.
+Task 001 — ROMA Project Foundation
+You are a senior full-stack developer working on ROMA (Rent Owner Management App).
+Project overview
+Build a private rent tracking web application for a single property owner managing a double-storey house.
+
+The application will eventually include tenant management, rental units, monthly rent tracking, manual payments, automatic rent increases, notifications, PDF reports and owner-controlled device approval.
+Current task
+Implement ONLY Phase 1: Project Foundation.
+
+Do not implement the complete business application yet.
+Technology stack
+- React
+- Vite
+- TypeScript
+- Node.js
+- Express
+- MongoDB Atlas
+- Mongoose
+- Zod
+- Tailwind CSS
+Dependency verification
+Before creating or modifying package manifests:
+1. Verify current stable dependency releases.
+2. Check relevant compatibility and security advisories.
+3. Use a supported Node.js LTS release.
+4. Do not copy version numbers from memory or old documentation.
+5. Report what was verified.
+Repository structure
+Create a monorepo containing:
+- backend/
+- frontend/
+- docs/
+- README.md
+- .gitignore
+Backend requirements
+- Express application.
+- TypeScript strict mode.
+- Environment configuration validation.
+- MongoDB connection module.
+- Centralized error handling.
+- Standard API response format.
+- GET /health endpoint.
+- GET /ready endpoint.
+- Modular resource folder structure.
+Frontend requirements
+- React and TypeScript application.
+- Responsive application layout.
+- Modern sidebar.
+- Dashboard placeholder.
+- Header with application title.
+- Light and dark theme foundation.
+- Reusable UI components.
+- Loading and error states.
+- Premium emerald-green and white design.
+Documentation
+Create:
+- docs/PRD.md
+- docs/ARCHITECTURE.md
+- docs/ROADMAP.md
+- README.md
+- Backend and frontend .env.example files.
+Testing
+- TypeScript type checking.
+- Linting.
+- Basic backend tests.
+- Verify frontend build.
+- Verify backend startup with valid configuration.
+Important restrictions
+- Do not implement future business modules yet.
+- Do not use real credentials.
+- Do not commit environment secrets.
+- Do not invent package versions.
+- Do not claim tests passed unless actually executed.
+- Do not proceed to Phase 2.
+Completion report
+After finishing, provide:
+1. Files created.
+2. Architecture summary.
+3. Dependencies and verification results.
+4. Commands required to run the application.
+5. Tests executed and results.
+6. Remaining issues.
+7. Recommended next task.
+Stop after Phase 1 and wait for approval.
+
+
+
+
+30. Final acceptance criteria
+ROMA will be considered complete when the owner can:
+- Register one owner account.
+- Approve or reject new devices.
+- Manage ground-floor and first-floor rental units.
+- Add, edit and archive tenants.
+- View who has paid rent this month.
+- Identify unpaid and overdue tenants.
+- Record full, partial and advance payments.
+- Manually adjust rent.
+- Enable or disable automatic rent increases.
+- Receive rent reminders.
+- Download monthly and yearly PDF reports.
+- Export Excel and CSV records.
+- Generate payment receipts.
+- Track deposits and expenses.
+- View historical rental income.
+- Access the application from approved devices.
+- Recover financial records from backups.
+31. Final project summary
+ROMA
+Rent Owner Management App
+
+ArchitectureMERN + TypeScript
+
+AccessSingle owner
+
+PropertyDouble-storey house
+
+DeploymentCloud
+
+Development phases8 phases
+
+PRD version1.0

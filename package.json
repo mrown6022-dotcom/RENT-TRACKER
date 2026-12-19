@@ -1,0 +1,30 @@
+{
+  "name": "roma-rent-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ROMA - Rent Owner Management App (MERN + TypeScript)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "test": "npm run test -w backend",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "audit": "npm audit"
+  },
+  "dependencies": {
+    "@types/node-cron": "^3.0.11",
+    "@types/pdfkit": "^0.17.7",
+    "@types/web-push": "^3.6.4",
+    "node-cron": "^4.6.0",
+    "pdfkit": "^0.21.0",
+    "web-push": "^4.0.0"
+  }
+}

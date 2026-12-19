@@ -1,0 +1,10 @@
+# Keep secrets and dependencies out of AI indexing context.
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+*.pem
+*.key

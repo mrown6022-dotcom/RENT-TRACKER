@@ -1,0 +1,34 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+
+# ── Environment & secrets — NEVER commit ────────────────────
+# Only .env.example is allowed in git
+.env
+.env.*
+!.env.example
+
+# Private keys and common secret files
+*.pem
+*.key
+id_rsa
+id_ed25519
+*.p12
+*.pfx
+
+# ── Build output ────────────────────────────────────────────
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# ── Logs & coverage ─────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+.nyc_output/
+
+# ── OS / editor noise ───────────────────────────────────────
+.DS_Store
+Thumbs.db
